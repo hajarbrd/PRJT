@@ -698,15 +698,7 @@ if page=="Accueil":
             st.rerun()
     st.write("")
     hist=pd.DataFrame(st.session_state.history)
-    c1,c2,c3,c4=st.columns(4)
-    with c1: kpi("SIMULATIONS DE LA SESSION",str(len(hist)),"Historique de cette session")
-    with c2:
-        avg=money(hist["cout_estime_dh"].mean()) if not hist.empty else "—"
-        kpi("COÛT MOYEN ESTIMÉ",avg,"Selon les simulations réalisées")
-    with c3: kpi("SECTEURS DISPONIBLES",f"{len(SECTORS):02d}","Cosmétique · Agroalimentaire · E-commerce · Électroménager · Cadeaux")
-    with c4:
-        active= bundle["best_model"] if bundle else "Mode démo"
-        kpi("MODÈLE ACTIF",active,"Modèle entraîné" if bundle else "Données de démonstration")
+
     st.markdown("""<div id="secteurs" class="section-title">Explorez vos secteurs industriels</div><div class="section-sub">Choisissez une famille d'emballages pour démarrer une estimation adaptée à ses contraintes.</div>""", unsafe_allow_html=True)
     sector_items=list(SECTORS.items())
     for row_start in range(0,len(sector_items),3):
